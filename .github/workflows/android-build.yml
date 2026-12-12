@@ -42,7 +42,7 @@ jobs:
       - name: Gradle 8.9 kur
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.14.6'
 
       - name: APK oluştur
         run: gradle assembleDebug
