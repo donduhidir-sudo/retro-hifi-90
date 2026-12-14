@@ -33,16 +33,36 @@ jobs:
             cp -a "$PROJECT_DIR"/. .
           fi
 
+      - name: Java ve Kotlin hedeflerini eşitle
+        shell: bash
+        run: |
+          test -f app/build.gradle || { echo "app/build.gradle bulunamadı"; exit 1; }
+          cat >> app/build.gradle <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+
       - name: Java 17 kur
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Gradle 9.0 kur
+      - name: Gradle 8.14.6 kur
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.0'
+          gradle-version: '8.14.6'
 
       - name: APK oluştur
         run: gradle assembleDebug
